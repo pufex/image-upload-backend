@@ -1,7 +1,7 @@
 import express from "express"
 import dotenv from "dotenv"
 import mongoose from "mongoose"
-import imageUploadRouter from "./routers/imageUploadRouter"
+import imageUploadRouter from "./routers/imageUploadRouter.js"
 import bodyParser from "body-parser"
 
 dotenv.config()
