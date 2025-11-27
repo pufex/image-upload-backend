@@ -2,10 +2,17 @@ import express from "express"
 import dotenv from "dotenv"
 import mongoose from "mongoose"
 import imageUploadRouter from "./routers/imageUploadRouter"
+import bodyParser from "body-parser"
 
 dotenv.config()
 
 const app = express()
+
+app.use(bodyParser)
+app.use(express.urlencoded({extended: true}))
+app.use(express.json())
+
+app.use("/image", imageUploadRouter)
 
 mongoose.connect(process.env.MONGODB_URI)
     .then(() => {
@@ -16,7 +23,3 @@ mongoose.connect(process.env.MONGODB_URI)
 
     })
     .catch(err => console.log(err))
-
-app.use("/image", imageUploadRouter)
-
-
