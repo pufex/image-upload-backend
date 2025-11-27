@@ -1,8 +1,9 @@
 import express from "express"
+import { imageUploadDeclaration } from "../controllers/imageUploadControllers.js"
 
 const imageUploadRouter = express.Router()
 
-imageUploadRouter.post("/declaration")
+imageUploadRouter.post("/declaration", imageUploadDeclaration)
 imageUploadRouter.post("/upload")
 
 export default imageUploadRouter
