@@ -1,6 +1,7 @@
 import express from "express"
 import dotenv from "dotenv"
 import mongoose from "mongoose"
+import imageUploadRouter from "./routers/imageUploadRouter"
 
 dotenv.config()
 
@@ -16,6 +17,6 @@ mongoose.connect(process.env.MONGODB_URI)
     })
     .catch(err => console.log(err))
 
-
+app.use("/image", imageUploadRouter)
 
 
