@@ -2,6 +2,19 @@ import imageDeclarationModel from "../models/imageDeclarationModel.js"
 import imageChunkModel from "../models/imageChunkModel.js"
 import inRange from "../helpers/inRange.js"
 
+export const getImageDeclarationsCount = async (req, res) => {
+    try{
+        const count = await imageDeclarationModel
+            .find()
+            .count()
+        console.log(count)
+        res.json({declarationsCount: count})
+    }catch(err){
+        console.log(err)
+        res.sendStatus(500)
+    }
+}
+
 export const imageUploadDeclaration = async (req, res) => {
     const {size, chunksAmount} = req.body
     try{
