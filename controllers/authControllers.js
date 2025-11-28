@@ -67,7 +67,7 @@ export const login = async (req, res) => {
             { expiresIn: "1h" }
         )
 
-        res.cookie("image-upload-cookie", refreshToken, { httpOnly: true, secure: true, maxAge: 1000 * 60 * 60 * 24 * 7 })
+        res.cookie("jwt", refreshToken, { httpOnly: true, secure: true, maxAge: 1000 * 60 * 60 * 24 * 7 })
         res.json({ user, accessToken })
     } catch (err) {
         console.log(err)
@@ -76,7 +76,7 @@ export const login = async (req, res) => {
 }
 
 export const refresh = async (req, res) => {
-    const token = req.cookies["image-upload-cookie"] 
+    const token = req.cookies.jwt
     jwt.verify(
         token,
         process.env.REFRESH_TOKEN_SECRET,
