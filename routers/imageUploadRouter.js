@@ -1,8 +1,9 @@
 import express from "express"
-import { getImageChunk, getImageDeclarationsPage, imageUploadChunk, imageUploadDeclaration } from "../controllers/imageUploadControllers.js"
+import { getImageChunk, getImageDeclarationsCount, getImageDeclarationsPage, imageUploadChunk, imageUploadDeclaration } from "../controllers/imageUploadControllers.js"
 
 const imageUploadRouter = express.Router()
 
+imageUploadRouter.get("/declaration", getImageDeclarationsCount)
 imageUploadRouter.post("/declaration", imageUploadDeclaration)
 imageUploadRouter.post("/upload", imageUploadChunk)
 imageUploadRouter.get("/:page", getImageDeclarationsPage)
