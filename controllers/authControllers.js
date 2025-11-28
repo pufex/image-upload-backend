@@ -3,6 +3,7 @@ import jwt from "jsonwebtoken"
 import bcrypt from "bcrypt"
 import registerSchema from "../zodSchemas/registerSchema.js"
 import loginSchema from "../zodSchemas/loginSchema.js"
+import dotenv from "dotenv"
 
 export const register = async (req, res) => {
     try {
@@ -19,7 +20,8 @@ export const register = async (req, res) => {
         }
 
         const hashedPassword = await bcrypt.hash(password, 10)
-        const newUser = new userModel({ ...data, password: hashedPassword })
+        const newUser = new userModel({ ...
+            data, password: hashedPassword })
         await newUser.save()
         res.sendStatus(201)
     } catch (err) {
@@ -60,12 +62,12 @@ export const login = async (req, res) => {
         )
 
         const accessToken = jwt.sign(
-            payloadObject.
-                process.env.ACCESS_TOKEN_SECRET,
+            payloadObject,
+            process.env.ACCESS_TOKEN_SECRET,
             { expiresIn: "1h" }
         )
 
-        res.cookie("image-upload-cookie", refreshToken, { httpOnly: true, secure: true, maxAge: 1000 * 60 * 60 * 24 * 7 })
+        res.cookie("jwt", refreshToken, { httpOnly: true, secure: true, maxAge: 1000 * 60 * 60 * 24 * 7 })
         res.json({ user, accessToken })
     } catch (err) {
         console.log(err)
@@ -74,7 +76,7 @@ export const login = async (req, res) => {
 }
 
 export const refresh = async (req, res) => {
-    const token = req.cookies["image-upload-cookie"] 
+    const token = req.cookies.jwt
     jwt.verify(
         token,
         process.env.REFRESH_TOKEN_SECRET,
