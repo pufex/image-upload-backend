@@ -6,6 +6,6 @@ const imageUploadRouter = express.Router()
 imageUploadRouter.post("/declaration", imageUploadDeclaration)
 imageUploadRouter.post("/upload", imageUploadChunk)
 imageUploadRouter.get("/:page", getImageDeclarationsPage)
-imageUploadRouter.get("/", getImageChunk)
+imageUploadRouter.post("/", getImageChunk)
 
 export default imageUploadRouter
