@@ -3,7 +3,7 @@ import { getImageChunk, getImageDeclarationsCount, getImageDeclarationsPage, ima
 
 const imageUploadRouter = express.Router()
 
-imageUploadRouter.get("/declaration", getImageDeclarationsCount)
+imageUploadRouter.get("/declarations/count", getImageDeclarationsCount)
 imageUploadRouter.post("/declaration", imageUploadDeclaration)
 imageUploadRouter.post("/upload", imageUploadChunk)
 imageUploadRouter.get("/:page", getImageDeclarationsPage)

@@ -4,9 +4,8 @@ import inRange from "../helpers/inRange.js"
 
 export const getImageDeclarationsCount = async (req, res) => {
     try{
-        const count = await imageDeclarationModel
-            .find()
-            .count()
+        let i = 0;
+        const count = await imageDeclarationModel.countDocuments()
         console.log(count)
         res.json({declarationsCount: count})
     }catch(err){
