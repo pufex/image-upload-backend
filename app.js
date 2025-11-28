@@ -4,6 +4,7 @@ import mongoose from "mongoose"
 import imageUploadRouter from "./routers/imageUploadRouter.js"
 import AuthRouter from "./routers/authRouter.js"
 import bodyParser from "body-parser"
+import cookieParser from "cookie-parser"
 import cors from "cors"
 import credentials from "./middleware/credentials.js"
 import morgan from "morgan"
@@ -16,6 +17,7 @@ app.use(morgan("dev"))
 app.use(credentials)
 app.use(cors({origin: "http://localhost:5173"}))
 app.use(bodyParser.json())
+app.use(cookieParser())
 app.use(express.urlencoded({extended: true}))
 app.use(express.json())
 

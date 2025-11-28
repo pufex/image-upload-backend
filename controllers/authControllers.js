@@ -74,11 +74,7 @@ export const login = async (req, res) => {
 }
 
 export const refresh = async (req, res) => {
-    if (!req.headers["authorization"]) {
-        return res.sendStatus(401)
-    }
-
-    const token = req.headers["authorization"].split(" ")[1]
+    const token = req.cookies["image-upload-cookie"] 
     jwt.verify(
         token,
         process.env.REFRESH_TOKEN_SECRET,
