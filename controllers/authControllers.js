@@ -3,6 +3,7 @@ import jwt from "jsonwebtoken"
 import bcrypt from "bcrypt"
 import registerSchema from "../zodSchemas/registerSchema.js"
 import loginSchema from "../zodSchemas/loginSchema.js"
+import dotenv from "dotenv"
 
 export const register = async (req, res) => {
     try {
@@ -19,7 +20,8 @@ export const register = async (req, res) => {
         }
 
         const hashedPassword = await bcrypt.hash(password, 10)
-        const newUser = new userModel({ ...data, password: hashedPassword })
+        const newUser = new userModel({ ...
+            data, password: hashedPassword })
         await newUser.save()
         res.sendStatus(201)
     } catch (err) {
@@ -60,8 +62,8 @@ export const login = async (req, res) => {
         )
 
         const accessToken = jwt.sign(
-            payloadObject.
-                process.env.ACCESS_TOKEN_SECRET,
+            payloadObject,
+            process.env.ACCESS_TOKEN_SECRET,
             { expiresIn: "1h" }
         )
 
