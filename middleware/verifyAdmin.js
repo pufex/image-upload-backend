@@ -5,3 +5,5 @@ const verifyAdmin = async (req, res) => {
         next();
     }
 }
+
+export default verifyAdmin
