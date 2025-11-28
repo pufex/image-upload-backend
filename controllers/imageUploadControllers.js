@@ -19,14 +19,19 @@ export const imageUploadChunk = async (req, res) => {
     const {image_id, chunksNumber, data} = req.body
     try{
         const imageDeclaration = await imageDeclarationModel.findById(image_id)
+        
         if(!imageDeclaration || !inRange(chunksNumber, 1, imageDeclaration.chunksAmount)){
+            console.log("Bad request - error")
             return res.sendStatus(409)
         }
 
-        const existingChunk = await imageChunkModel.findOne({chunksNumber})
+        const existingChunk = await imageChunkModel.findOne({chunksNumber, image_id})
         if(existingChunk){
+            console.log("Chunk found - error")
             return res.sendStatus(409)
         }
+
+        console.log(data, image_id, chunksNumber)
 
         const newChunk = new imageChunkModel({image_id, chunksNumber, data})
         await newChunk.save()

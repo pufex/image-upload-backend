@@ -3,12 +3,18 @@ import dotenv from "dotenv"
 import mongoose from "mongoose"
 import imageUploadRouter from "./routers/imageUploadRouter.js"
 import bodyParser from "body-parser"
+import cors from "cors"
+import credentials from "./middleware/credentials.js"
+import morgan from "morgan"
 
 dotenv.config()
 
 const app = express()
 
-app.use(bodyParser)
+app.use(morgan("dev"))
+app.use(credentials)
+app.use(cors({origin: "http://localhost:5173"}))
+app.use(bodyParser.json())
 app.use(express.urlencoded({extended: true}))
 app.use(express.json())
 

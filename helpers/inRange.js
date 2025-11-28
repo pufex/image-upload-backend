@@ -4,5 +4,10 @@ export default function inRange(x,start,end) {
         start = end
         end = temp
     }
-    return x >= start && x <= end
+
+    if(x >= start && x <= end){
+        return true
+    }else{
+        return false
+    }
 }
