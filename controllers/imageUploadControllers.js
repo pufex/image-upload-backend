@@ -41,3 +41,37 @@ export const imageUploadChunk = async (req, res) => {
         res.sendStatus(500)
     }
 }
+
+export const getImageDeclarationsPage = async (req, res) => {
+    const page = req.params.page
+    try{
+        const paginatedDeclarations = await imageDeclarationModel.find()
+            .limit(10)
+            .skip((page-1) * 10)
+        res.json(paginatedDeclarations)
+    }catch(err){
+        console.log(err)
+        res.sendStatus(500)
+    }
+}
+
+export const getImageChunk = async (req, res) => {
+    const {chunksNumber, image_id} = req.body
+    try{
+
+        const declaration = await imageDeclarationModel.findById(image_id)
+        if(!declaration){
+            return res.sendStatus(404)
+        }
+
+        const chunk = await imageChunkModel.findOne({chunksNumber, image_id})
+        if(!chunk){
+            return res.sendStatus(404)
+        }
+        
+        res.json(chunk);
+    }catch(err){
+        console.log(err)
+        res.sendStatus(500)
+    }
+}
