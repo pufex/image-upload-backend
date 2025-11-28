@@ -87,3 +87,15 @@ export const getImageChunk = async (req, res) => {
         res.sendStatus(500)
     }
 }
+
+export const deleteImageById = async (req, res) => {
+    const id = req.params.id
+    try{    
+        await imageDeclarationModel.findByIdAndDelete(id);
+        await imageChunkModel.deleteMany({image_id: id})
+        res.sendStatus(200)
+    }catch(err){
+        console.log(err)
+        res.sendStatus(500)
+    }
+}
