@@ -2,6 +2,7 @@ import express from "express"
 import dotenv from "dotenv"
 import mongoose from "mongoose"
 import imageUploadRouter from "./routers/imageUploadRouter.js"
+import AuthRouter from "./routers/authRouter.js"
 import bodyParser from "body-parser"
 import cors from "cors"
 import credentials from "./middleware/credentials.js"
@@ -19,6 +20,7 @@ app.use(express.urlencoded({extended: true}))
 app.use(express.json())
 
 app.use("/image", imageUploadRouter)
+app.use("/auth", AuthRouter)
 
 mongoose.connect(process.env.MONGODB_URI)
     .then(() => {
